@@ -33,8 +33,8 @@ test('widget has no mutation, persistent excerpt or extra read dependency', () =
   assert.equal(widget.target,'highlights')
   assert.ok(manifest.views.some(v=>v.id===widget.target))
   assert.deepEqual(widget.state,{})
-  assert.ok(widget.layout.some(s=>s.fields?.includes('asOf')))
-  assert.ok(widget.layout.some(s=>s.fields?.includes('status')))
+  assert.ok(widget.layout.flatMap(s=>s.children ?? [s]).some(s=>s.fields?.includes('asOf')))
+  assert.ok(widget.layout.flatMap(s=>s.children ?? [s]).some(s=>s.fields?.includes('status')))
 })
 
 test('both languages and synthetic previews cover every surface', () => {
