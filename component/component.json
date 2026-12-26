@@ -1,16 +1,96 @@
 {
   "schemaVersion": 1,
   "id": "readwise",
-  "name": "readwise",
+  "name": "Readwise",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Review Readwise highlights and find the original Reader documents.",
+  "minAidesVersion": "0.8.3",
+  "description": "Review Readwise highlights, edit notes and organize saved Reader documents.",
   "license": "MIT",
+  "keywords": [
+    "Readwise",
+    "Reader",
+    "highlights",
+    "notes",
+    "Daily Review",
+    "阅读",
+    "划线",
+    "笔记",
+    "复习",
+    "稍后读"
+  ],
+  "connectors": [
+    {
+      "id": "readwise",
+      "name": "Readwise highlights",
+      "entry": "connector/readwise.json"
+    },
+    {
+      "id": "reader",
+      "name": "Reader library",
+      "entry": "connector/reader.json"
+    },
+    {
+      "id": "readwiseagent",
+      "name": "Readwise MCP search",
+      "entry": "connector/readwiseagent.json"
+    }
+  ],
   "skills": [
     {
-      "id": "example",
-      "name": "Edit prose",
-      "entry": "skills/example/SKILL.md"
+      "id": "readwise",
+      "name": "Draft review questions",
+      "entry": "skills/readwise/SKILL.md",
+      "requires": [
+        "connector:readwise"
+      ],
+      "aliases": [
+        "复习本周划线",
+        "查找阅读笔记"
+      ],
+      "examples": [
+        "Draft three questions from my highlights this week.",
+        "从本周划线中选三条制作复习题，保留对应原文。"
+      ]
+    },
+    {
+      "id": "reader",
+      "name": "Find Reader documents",
+      "entry": "skills/reader/SKILL.md",
+      "requires": [
+        "connector:reader"
+      ],
+      "aliases": [
+        "查找 Reader 文档"
+      ],
+      "examples": [
+        "Find articles saved for later in Reader.",
+        "查看 Reader 稍后读文档。"
+      ]
+    },
+    {
+      "id": "readwiseagent",
+      "name": "Search via Readwise MCP",
+      "entry": "skills/readwiseagent/SKILL.md",
+      "requires": [
+        "connector:readwiseagent"
+      ],
+      "aliases": [
+        "用 Readwise MCP 搜索划线"
+      ],
+      "examples": [
+        "Search Readwise MCP for orbits.",
+        "用 Readwise MCP 搜索轨道。"
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "reader",
+      "name": "Reader documents",
+      "entry": "views/reader.json",
+      "requires": [
+        "connector:reader"
+      ]
     }
   ]
 }
