@@ -1,0 +1,815 @@
+{
+  "connections": [
+    {
+      "id": "readwise",
+      "origin": "https://readwise.io"
+    }
+  ],
+  "resources": [
+    {
+      "id": "library",
+      "type": "resource"
+    }
+  ],
+  "operations": [
+    {
+      "id": "books",
+      "name": "Browse Readwise books",
+      "aliases": [
+        "浏览 Readwise 书目"
+      ],
+      "description": "Filter by source and exact page-local tag. Use next as page with unchanged filters.",
+      "connection": "readwise",
+      "resources": [
+        "library"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 120
+          },
+          "tag": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 120
+          },
+          "page": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 6
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "offline",
+              "unavailable",
+              "empty",
+              "rateLimited",
+              "subscription",
+              "restricted",
+              "stale"
+            ]
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "resource": {
+            "type": "string",
+            "enum": [
+              "library"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "author": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "tags": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "author",
+                "source",
+                "version",
+                "tags",
+                "url"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 8
+          },
+          "next": {
+            "type": "string"
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "status",
+          "asOf",
+          "source",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "readwise"
+        }
+      }
+    },
+    {
+      "id": "highlights",
+      "name": "Find Readwise highlights",
+      "aliases": [
+        "查找 Readwise 划线"
+      ],
+      "description": "Filter by book ID, exact page-local tag and strict ISO 8601 highlight times. Use next as page.",
+      "connection": "readwise",
+      "resources": [
+        "library"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "book": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 16
+          },
+          "tag": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 120
+          },
+          "after": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 40
+          },
+          "before": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 40
+          },
+          "page": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 6
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "offline",
+              "unavailable",
+              "empty",
+              "rateLimited",
+              "subscription",
+              "restricted",
+              "stale"
+            ]
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "resource": {
+            "type": "string",
+            "enum": [
+              "library"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "book": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "editable": {
+                  "type": "boolean"
+                },
+                "position": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": "string"
+                },
+                "tags": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "book",
+                "text",
+                "note",
+                "editable",
+                "position",
+                "date",
+                "tags",
+                "version",
+                "url"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 8
+          },
+          "next": {
+            "type": "string"
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "status",
+          "asOf",
+          "source",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "readwise"
+        }
+      }
+    },
+    {
+      "id": "createhighlight",
+      "name": "Create a highlight",
+      "aliases": [
+        "新建一条划线"
+      ],
+      "description": "Send one approved source title and passage to the selected personal library. Verify the returned highlight.",
+      "connection": "readwise",
+      "resources": [
+        "library"
+      ],
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 511
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8191
+          }
+        },
+        "required": [
+          "title",
+          "text"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "verified"
+            ]
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "resource": {
+            "type": "string",
+            "enum": [
+              "library"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "book": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "editable": {
+                  "type": "boolean"
+                },
+                "position": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": "string"
+                },
+                "tags": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "book",
+                "text",
+                "note",
+                "editable",
+                "position",
+                "date",
+                "tags",
+                "version",
+                "url"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "status",
+          "asOf",
+          "source",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "create",
+        "profile": {
+          "id": "readwise"
+        }
+      }
+    },
+    {
+      "id": "editnote",
+      "name": "Replace a note",
+      "aliases": [
+        "替换一条笔记"
+      ],
+      "description": "Check the observed book, highlight text, note and version before replacing just the note. Verify by ID.",
+      "connection": "readwise",
+      "resources": [
+        "library"
+      ],
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16
+          },
+          "book": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 16
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          },
+          "old": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 900
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1200
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8191
+          }
+        },
+        "required": [
+          "id",
+          "book",
+          "version",
+          "old",
+          "text",
+          "note"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "verified"
+            ]
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "resource": {
+            "type": "string",
+            "enum": [
+              "library"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "book": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                },
+                "editable": {
+                  "type": "boolean"
+                },
+                "position": {
+                  "type": "string"
+                },
+                "date": {
+                  "type": "string"
+                },
+                "tags": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "book",
+                "text",
+                "note",
+                "editable",
+                "position",
+                "date",
+                "tags",
+                "version",
+                "url"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "status",
+          "asOf",
+          "source",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "readwise"
+        }
+      }
+    },
+    {
+      "id": "review",
+      "name": "Show one Daily Review excerpt",
+      "aliases": [
+        "显示一条待复习摘录"
+      ],
+      "description": "Recheck one current Daily Review highlight. Never completes or rates a review.",
+      "connection": "readwise",
+      "resources": [
+        "library"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "widget"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "partial",
+              "offline",
+              "unavailable",
+              "empty",
+              "rateLimited",
+              "subscription",
+              "restricted",
+              "stale"
+            ]
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "resource": {
+            "type": "string",
+            "enum": [
+              "library"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                },
+                "version": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "text",
+                "version",
+                "url"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          },
+          "next": {
+            "type": "string"
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "status",
+          "asOf",
+          "source",
+          "resource",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "readwise"
+        }
+      }
+    },
+    {
+      "id": "refresh",
+      "name": "Sync highlight inventory",
+      "aliases": [
+        "同步划线清单"
+      ],
+      "description": "Update only IDs and versions. Apply deletions and publish the count after the last page.",
+      "connection": "readwise",
+      "resources": [
+        "library"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "automation"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "count"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "sync",
+        "action": "refresh",
+        "profile": {
+          "id": "readwise"
+        }
+      }
+    },
+    {
+      "id": "syncstatus",
+      "name": "Check highlight sync",
+      "aliases": [
+        "查看划线同步状态"
+      ],
+      "description": "Return count and time only from the last authorized complete round.",
+      "connection": "readwise",
+      "resources": [
+        "library"
+      ],
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "empty",
+              "ok",
+              "stale"
+            ]
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "asOf": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "readwise"
+        }
+      }
+    }
+  ]
+}

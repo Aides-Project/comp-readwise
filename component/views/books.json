@@ -1,0 +1,188 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.books.name",
+  "accessibility": "@l10n:view.books.name",
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error",
+  "state": {
+    "source": "",
+    "tag": "",
+    "page": ""
+  },
+  "dataSources": [
+    {
+      "id": "books",
+      "operation": "books",
+      "name": "@l10n:books",
+      "input": {
+        "source": "$state.source",
+        "tag": "$state.tag",
+        "page": "$state.page"
+      }
+    }
+  ],
+  "actions": [],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:binding"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:books.help"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "id": "source",
+          "type": "input",
+          "title": "@l10n:source"
+        },
+        {
+          "id": "tag",
+          "type": "input",
+          "title": "@l10n:tag"
+        }
+      ]
+    },
+    {
+      "id": "page",
+      "type": "input",
+      "title": "@l10n:page"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:status"
+        },
+        {
+          "type": "text",
+          "source": "books",
+          "fields": [
+            "status"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:status"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:asOf"
+        },
+        {
+          "type": "text",
+          "source": "books",
+          "fields": [
+            "asOf"
+          ],
+          "columns": {
+            "asOf": {
+              "label": "@l10n:asOf",
+              "format": "dateTime",
+              "timeZone": "local"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:retryAfter"
+        },
+        {
+          "type": "text",
+          "source": "books",
+          "fields": [
+            "retryAfter"
+          ],
+          "columns": {
+            "retryAfter": {
+              "label": "@l10n:retryAfter"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:next"
+        },
+        {
+          "type": "text",
+          "source": "books",
+          "fields": [
+            "next"
+          ],
+          "columns": {
+            "next": {
+              "label": "@l10n:next"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:status.help"
+    },
+    {
+      "type": "table",
+      "source": "books",
+      "title": "@l10n:books",
+      "fields": [
+        "title",
+        "author",
+        "id",
+        "tags",
+        "source",
+        "version",
+        "url"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:title"
+        },
+        "author": {
+          "label": "@l10n:author"
+        },
+        "id": {
+          "label": "@l10n:id"
+        },
+        "tags": {
+          "label": "@l10n:tags"
+        },
+        "source": {
+          "label": "@l10n:source",
+          "detail": true
+        },
+        "version": {
+          "label": "@l10n:version",
+          "format": "dateTime",
+          "timeZone": "local",
+          "detail": true
+        },
+        "url": {
+          "label": "@l10n:url",
+          "format": "lines",
+          "detail": true
+        }
+      }
+    }
+  ]
+}

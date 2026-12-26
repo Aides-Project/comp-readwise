@@ -1,0 +1,465 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.highlights.name",
+  "accessibility": "@l10n:view.highlights.name",
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error",
+  "state": {
+    "book": "",
+    "tag": "",
+    "page": "",
+    "before": "",
+    "after": "",
+    "title": "",
+    "text": "",
+    "canEdit": false,
+    "hidden": false,
+    "replacement": ""
+  },
+  "dataSources": [
+    {
+      "id": "highlights",
+      "operation": "highlights",
+      "name": "@l10n:highlights",
+      "input": {
+        "book": "$state.book",
+        "tag": "$state.tag",
+        "page": "$state.page",
+        "before": "$state.before",
+        "after": "$state.after"
+      }
+    },
+    {
+      "id": "syncstatus",
+      "operation": "syncstatus",
+      "name": "@l10n:syncstatus",
+      "input": {}
+    }
+  ],
+  "actions": [
+    {
+      "id": "createhighlight",
+      "operation": "createhighlight",
+      "name": "@l10n:createhighlight",
+      "input": {
+        "title": "$state.title",
+        "text": "$state.text"
+      }
+    },
+    {
+      "id": "editnote",
+      "operation": "editnote",
+      "name": "@l10n:editnote",
+      "input": {
+        "id": "$row.id",
+        "book": "$row.book",
+        "text": "$row.text",
+        "version": "$row.version",
+        "old": "$row.note",
+        "note": "$state.replacement"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:binding"
+    },
+    {
+      "type": "sheet",
+      "title": "@l10n:create",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:create.help"
+        },
+        {
+          "id": "title",
+          "type": "input",
+          "title": "@l10n:title",
+          "required": true
+        },
+        {
+          "id": "text",
+          "type": "multiline",
+          "title": "@l10n:text",
+          "required": true
+        },
+        {
+          "type": "button",
+          "action": "createhighlight",
+          "title": "@l10n:createhighlight"
+        }
+      ]
+    },
+    {
+      "type": "result",
+      "action": "createhighlight",
+      "title": "@l10n:receipt",
+      "itemsKey": "items",
+      "fields": [
+        "id",
+        "book",
+        "text",
+        "note",
+        "url",
+        "version"
+      ],
+      "columns": {
+        "id": {
+          "label": "@l10n:id"
+        },
+        "book": {
+          "label": "@l10n:book"
+        },
+        "text": {
+          "label": "@l10n:text",
+          "format": "lines"
+        },
+        "note": {
+          "label": "@l10n:note",
+          "format": "lines"
+        },
+        "url": {
+          "label": "@l10n:url",
+          "format": "lines"
+        },
+        "version": {
+          "label": "@l10n:version",
+          "format": "dateTime",
+          "timeZone": "local"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "@l10n:dates"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "id": "book",
+          "type": "input",
+          "title": "@l10n:book"
+        },
+        {
+          "id": "tag",
+          "type": "input",
+          "title": "@l10n:tag"
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "id": "after",
+          "type": "input",
+          "title": "@l10n:after"
+        },
+        {
+          "id": "before",
+          "type": "input",
+          "title": "@l10n:before"
+        }
+      ]
+    },
+    {
+      "id": "page",
+      "type": "input",
+      "title": "@l10n:page"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:status"
+        },
+        {
+          "type": "text",
+          "source": "highlights",
+          "fields": [
+            "status"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:status"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:asOf"
+        },
+        {
+          "type": "text",
+          "source": "highlights",
+          "fields": [
+            "asOf"
+          ],
+          "columns": {
+            "asOf": {
+              "label": "@l10n:asOf",
+              "format": "dateTime",
+              "timeZone": "local"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:retryAfter"
+        },
+        {
+          "type": "text",
+          "source": "highlights",
+          "fields": [
+            "retryAfter"
+          ],
+          "columns": {
+            "retryAfter": {
+              "label": "@l10n:retryAfter"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:next"
+        },
+        {
+          "type": "text",
+          "source": "highlights",
+          "fields": [
+            "next"
+          ],
+          "columns": {
+            "next": {
+              "label": "@l10n:next"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:status.help"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:limits"
+    },
+    {
+      "type": "list",
+      "source": "highlights",
+      "title": "@l10n:highlights",
+      "fields": [
+        "text",
+        "position",
+        "note",
+        "date",
+        "tags",
+        "book",
+        "id",
+        "url",
+        "editable",
+        "version"
+      ],
+      "columns": {
+        "text": {
+          "label": "@l10n:text",
+          "format": "lines"
+        },
+        "position": {
+          "label": "@l10n:position"
+        },
+        "note": {
+          "label": "@l10n:note",
+          "format": "lines"
+        },
+        "date": {
+          "label": "@l10n:date",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "tags": {
+          "label": "@l10n:tags",
+          "detail": true
+        },
+        "book": {
+          "label": "@l10n:book",
+          "detail": true
+        },
+        "id": {
+          "label": "@l10n:id",
+          "detail": true
+        },
+        "url": {
+          "label": "@l10n:url",
+          "format": "lines",
+          "detail": true
+        },
+        "editable": {
+          "label": "@l10n:editable",
+          "detail": true
+        },
+        "version": {
+          "label": "@l10n:version",
+          "format": "dateTime",
+          "timeZone": "local",
+          "detail": true
+        }
+      },
+      "children": [
+        {
+          "type": "toggle",
+          "id": "canEdit",
+          "title": "@l10n:editable",
+          "initialField": "editable",
+          "visibleWhen": "hidden"
+        },
+        {
+          "type": "stack",
+          "visibleWhen": "canEdit",
+          "children": [
+            {
+              "id": "replacement",
+              "type": "multiline",
+              "title": "@l10n:replacement",
+              "initialField": "note",
+              "required": true
+            },
+            {
+              "type": "button",
+              "action": "editnote",
+              "title": "@l10n:editnote"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "result",
+      "action": "editnote",
+      "title": "@l10n:receipt",
+      "itemsKey": "items",
+      "fields": [
+        "id",
+        "book",
+        "text",
+        "note",
+        "url",
+        "version"
+      ],
+      "columns": {
+        "id": {
+          "label": "@l10n:id"
+        },
+        "book": {
+          "label": "@l10n:book"
+        },
+        "text": {
+          "label": "@l10n:text",
+          "format": "lines"
+        },
+        "note": {
+          "label": "@l10n:note",
+          "format": "lines"
+        },
+        "url": {
+          "label": "@l10n:url",
+          "format": "lines"
+        },
+        "version": {
+          "label": "@l10n:version",
+          "format": "dateTime",
+          "timeZone": "local"
+        }
+      }
+    },
+    {
+      "type": "text",
+      "text": "@l10n:syncstatus"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:status"
+        },
+        {
+          "type": "text",
+          "source": "syncstatus",
+          "fields": [
+            "status"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:status"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:count"
+        },
+        {
+          "type": "text",
+          "source": "syncstatus",
+          "fields": [
+            "count"
+          ],
+          "columns": {
+            "count": {
+              "label": "@l10n:count"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:asOf"
+        },
+        {
+          "type": "text",
+          "source": "syncstatus",
+          "fields": [
+            "asOf"
+          ],
+          "columns": {
+            "asOf": {
+              "label": "@l10n:asOf",
+              "format": "dateTime",
+              "timeZone": "local"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
