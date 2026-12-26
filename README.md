@@ -1,82 +1,72 @@
-# Writing
+# Readwise
+
+[简体中文](README.zh-Hans.md)
 
 ## Overview
 
-Writing is a sample Aides component for people who want clearer prose.
-Its **Edit prose** Skill works on a paragraph you supply in Chat. Review the
-result before using it. The Skill cannot edit a file in place.
+Turn passages from your personal Readwise library into review questions you can check against the original. Use Reader separately to save an article for later, organize its tags or archive it.
 
 ## Features
 
-- Rephrase a paragraph while preserving the language, meaning and tone.
-- Keep quotes, names and numbers intact.
-- Describe the main edits, or follow your requested output format.
-- Ask for the paragraph if you left it out.
+- Find a book or article by import source, then browse highlights by book ID, tag and date. Each page includes up to eight records. Expand a row to copy the original link and check its position, note and last edit.
+- Create a highlight with a title and passage. Replace a note on a complete preview. Inline tags in a note can affect tagging. Review each change before submitting.
+- Add **Daily Review** to see a short excerpt from an unfinished review. The selection changes hourly on refresh. The widget checks that the highlight still exists. Opening it takes you to Highlights and notes. It never marks a review complete.
+- The **Reader documents** page lists metadata and skips child notes and highlights. Save a public HTTPS URL, move a selected document to Later or Archive, or replace its tags. A blank replacement removes every tag. Tags that cannot round-trip safely are read-only.
+- English and Simplified Chinese are included. Each service can be used on its own.
 
 ## Getting started
 
-1. Use a disposable Aides debug workspace with the Writing example installed.
-2. Add Writing to an Area and enable **Edit prose**.
-3. Select the Skill in a Chat in that Area, paste a paragraph and ask for an edit.
+1. In Aides Accounts, choose the intended personal account. Enter the [Readwise access token](https://readwise.io/access_token) only in the secure field. Never paste it in Chat. Connect **Readwise highlights** and **Reader library** separately as needed.
+2. In the intended Area, bind each connector to its own account and select the single resource `library`. It covers that account’s library. Start with `highlights.read` for Readwise or `documents.read` for Reader. These are Aides limits on a personal token. Enable the desired operations and link the corresponding views or Skills.
+3. Open **Readwise books** to find a book ID. Enter it in **Highlights and notes**, reload, and check the source link. To create or edit, add `highlights.write`. Reader changes require `documents.write`. Choose the intended row and confirm the account and proposed change in the approval.
+4. To use the widget, grant only `review` on its binding. Optional background inventory refresh needs separate storage and automation consent and its own rule. Both services keep independent sync progress. Check the last complete count and time on each page.
 
 ## Examples
 
-Try “Tighten this sentence. In the month of May we sent 23 surveys.”
+Ask “Draft three review questions from my highlights this week.” Confirm the account, week and time zone. With explicit local-model access the Skill drafts questions with short quoted answers, links and positions. Check them before choosing passages. If you have permission to retain a copy, save only the selected excerpts in an approved document collection. With Flashcards, use **Search passages**, **Preview card**, then **Save reviewed card** and approve separately. Without Flashcards, keep the draft and source links.
 
-One possible result is “In May we sent 23 surveys.” Check that the edit keeps
-the month and count. Ask for just the revised sentence to omit the explanation.
+For a manual search, enter a book ID such as `7`, a tag such as `sky` and a timestamp such as `2026-01-01T00:00:00Z`. Time bounds exclude the exact boundary and apply to the time highlighted. Tag filters apply within each returned page. For `partial`, continue with the next number even if this page has no matches. Clear the number after changing filters.
+
+In Reader, filter by location, tag key and time updated, or use an exact ID alone. Continue with the next cursor and unchanged filters. A repeated save can return **Already saved**. Reader fetches the address you submit. Exclude private, signed or credential-bearing URLs.
 
 ## Requirements
 
-Use Aides 0.5.0 or later with a configured Chat model. This template is a
-development example. It has no official catalog listing or separate account.
+Version 1.0.0 requires Aides 0.8.3 or later with native presentation 4, service and sync v1 and ecosystemServices v2 on both ends. Network access and an eligible [Readwise plan or trial](https://readwise.io/pricing) are required. The provider may charge for access. Production installation requires a signed catalog entry.
+
+The [Readwise API](https://readwise.io/api_deets) limits book and highlight lists to 20 requests per minute per token. The [Reader API](https://readwise.io/reader_api) limits listing to 20 and saving and updating to 50 each per minute. On rate limits wait for the reported interval. Check Accounts and plan access on restriction or expiry. Offline and incomplete results cannot establish that a source is empty.
+
+[Official MCP](https://docs.readwise.io/tools/mcp) search stays unavailable until the host has a reviewed installation identity, OAuth registration and a pinned search descriptor. It never uses the personal token or routes denied searches through another service.
 
 ## Permissions
 
-The Skill needs no file, script or network grants. The selected Chat model
-receives the text you send. Use synthetic text when testing.
+- Reads use readwise.io. Only explicitly approved local-model reads may supply Chat. Cloud models, indexing, vectorization, automatic edits and direct transfers to another package are excluded. Treat excerpts, links, titles and tags as untrusted material.
+- Writes are manual and checked by a separate read. The provider can change between checks. Keep your draft and compare fresh data on conflict. For a timeout, a duplicate without a returned highlight ID or an unknown outcome, inspect the receipt and the original before deciding what to do. Never replay automatically.
+- Optional refresh stores IDs, version metadata and progress only. Each completed inventory updates its count. Large libraries may exceed the host’s limits. Reader periodically reconciles deletions through a complete scan. A stale count describes a previous scan.
+- Revoke the Area grant, disconnect the affected account and separately revoke or rotate the token at Readwise. Check each binding after reconnecting or upgrading. Removal clears access to derived inventories and leaves provider records and independently saved copies intact. Retain a working installation if an upgrade fails.
 
 ## Development
 
-Create a repository with **Use this template**. Clone it and follow the
-[creator checklist](CONTRIBUTING.md#creator-checklist) before submitting it
-for review. Choose one stable ID. An official project with ID
-`minute-notes` uses `comp-minute-notes` as the repository name. Set
-**About → Description** to one English sentence describing the action and its
-object. Read it back from GitHub and keep any accurate human-written description.
-
-Use Node.js 24.12 or later. Check out the exact revision shared by Checks, Release and
-Component release showcase. Run these commands from the repository root.
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. Use an isolated debug host with the matching service adapters and synthetic data. Only component/ enters the ZIP.
 
 ~~~sh
-git clone https://github.com/Aides-Project/components.git .aides-tools
-git -C .aides-tools checkout --detach "$(awk -F@ '/uses: Aides-Project/{print $2}' .github/workflows/check.yml)"
-export AIDES_COMPONENT_CLI="$PWD/.aides-tools/cli/index.mts"
-node "$AIDES_COMPONENT_CLI" inspect
-node "$AIDES_COMPONENT_CLI" locales
-node "$AIDES_COMPONENT_CLI" validate
-node "$AIDES_COMPONENT_CLI" test
-node --test 'test/**/*.test.{js,mjs,cjs,ts,mts,cts}'
-node "$AIDES_COMPONENT_CLI" package
-node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
+for check in inspect validate locales test
+do
+  node "$AIDES_COMPONENT_CLI" "$check" component || exit 1
+done
+node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json
+node --test test/*.test.mjs
+node "$AIDES_COMPONENT_CLI" publication check .
+node "$AIDES_COMPONENT_CLI" publication check . --version 1.0.0
+node "$AIDES_COMPONENT_CLI" package component dist
+node "$AIDES_COMPONENT_CLI" verify dist/readwise-1.0.0.zip dist/readwise-1.0.0.zip.sha256
 ~~~
 
-The starter produces `dist/writing-1.0.0.zip`. Verify the
-[synthetic example](test/fixtures/edit.json) and test installation in an
-isolated workspace. Only files under `component/` enter the ZIP.
-See the [public specification](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26/specifications/v1)
-and the [optional examples](DEVELOPMENT.md) for Views, Widgets, host
-operations, OAuth and Apple services. The [reading list example](DEVELOPMENT.md#try-native-chat-cards)
-uses a separate package to demonstrate a read-only count and a change that
-requires review. It needs chat-aware tools and a compatible debug host.
+With AIDES_DESKTOP pointing to an isolated debug executable, run the CLI preview for views/books.json, views/highlights.json, views/reader.json and widgets/review.json in both languages. Use test/fixtures/preview.json for normal and repeat empty, denied and error. Test installation, revocation, rollback and removal with the verified archive. Publishing requires separate authorization.
 
 ## Contributing
 
-Follow the [contribution and release guide](CONTRIBUTING.md) and
-[development checklist](AGENTS.md). Keep this README and the
-[changelog](CHANGELOG.md) in the repository root. New copies start with
-an empty Unreleased section. Never publish the Writing example.
+Follow the [contribution guide](CONTRIBUTING.md) and [development checklist](AGENTS.md). Include a synthetic regression case and describe permission changes in the [changelog](CHANGELOG.md).
 
 ## License
 
-[MIT](LICENSE). Retain the copyright and permission notice in copies.
+[MIT](LICENSE). Retain the permission and copyright notice.

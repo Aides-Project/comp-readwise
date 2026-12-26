@@ -1,0 +1,84 @@
+{
+  "books": {
+    "source": "Readwise",
+    "resource": "library",
+    "asOf": "2026-01-03T10:20:30Z",
+    "status": "ok",
+    "items": [
+      {
+        "id": "7",
+        "title": "Stars",
+        "author": "Demo",
+        "source": "aides",
+        "version": "2026-01-03T10:20:30Z",
+        "tags": "sky",
+        "url": "https://readwise.io/bookreview/7"
+      }
+    ]
+  },
+  "highlights": {
+    "source": "Readwise",
+    "resource": "library",
+    "asOf": "2026-01-03T10:20:30Z",
+    "status": "ok",
+    "items": [
+      {
+        "id": "12",
+        "book": "7",
+        "text": "Some stars are blue.",
+        "note": "Study temperature.",
+        "editable": true,
+        "position": "page 9",
+        "date": "2026-01-03T10:20:30Z",
+        "tags": "sky",
+        "version": "2026-01-03T10:20:30Z",
+        "url": "https://readwise.io/open/12"
+      }
+    ]
+  },
+  "review": {
+    "source": "Readwise",
+    "resource": "library",
+    "asOf": "2026-01-03T10:20:30Z",
+    "status": "ok",
+    "items": [
+      {
+        "id": "12",
+        "version": "2026-01-03T10:20:30Z",
+        "text": "Some stars are blue.",
+        "url": "https://readwise.io/open/12",
+        "title": "Stars"
+      }
+    ]
+  },
+  "syncstatus": {
+    "count": 8,
+    "asOf": "2026-01-03T10:20:30Z",
+    "status": "ok"
+  },
+  "documents": {
+    "items": [
+      {
+        "id": "01reader",
+        "title": "Example",
+        "category": "article",
+        "location": "later",
+        "tags": "reference",
+        "editable": true,
+        "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "updatedAt": "2026-01-01T00:00:00Z",
+        "url": "https://read.readwise.io/new/read/01reader",
+        "source": "Readwise Reader"
+      }
+    ],
+    "nextPageCursor": "02reader",
+    "skipped": 1,
+    "asOf": "2026-01-01T00:00:00Z",
+    "source": "Readwise Reader"
+  },
+  "readerstatus": {
+    "count": 1,
+    "stale": true,
+    "asOf": "2026-01-01T00:00:00Z"
+  }
+}
