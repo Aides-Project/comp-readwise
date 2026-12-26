@@ -1,5 +1,6 @@
 {
   "connector.reader.name": "Reader 资料库",
+  "connector.reader.resourceHint": "选定 Reader 账户后，打开资料库开关即可使用该账户的文档。资源 ID 固定为 library。",
   "view.reader.name": "Reader 文档",
   "skill.reader.name": "查找 Reader 文档",
   "reader.binding": "Reader 连接",
@@ -42,7 +43,9 @@
   "component.name": "Readwise",
   "component.description": "复习 Readwise 划线、编辑笔记，整理 Reader 收藏。",
   "connector.readwise.name": "Readwise 划线",
+  "connector.readwise.resourceHint": "选定 Readwise 账户后，打开资料库开关即可使用该账户的划线。资源 ID 固定为 library。",
   "connector.readwiseagent.name": "Readwise MCP 搜索",
+  "connector.readwiseagent.resourceHint": "只读搜索使用独立的 Readwise MCP 连接。选定连接后打开资料库开关，资源 ID 固定为 library。",
   "skill.readwise.name": "起草复习题",
   "skill.readwiseagent.name": "用 Readwise MCP 搜索",
   "view.books.name": "Readwise 书目",
