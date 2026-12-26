@@ -85,11 +85,37 @@
   ],
   "views": [
     {
+      "id": "highlights",
+      "name": "Highlights and notes",
+      "entry": "views/highlights.json",
+      "requires": [
+        "connector:readwise"
+      ]
+    },
+    {
+      "id": "books",
+      "name": "Readwise books",
+      "entry": "views/books.json",
+      "requires": [
+        "connector:readwise"
+      ]
+    },
+    {
       "id": "reader",
       "name": "Reader documents",
       "entry": "views/reader.json",
       "requires": [
         "connector:reader"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "review",
+      "name": "Daily Review",
+      "entry": "widgets/review.json",
+      "requires": [
+        "connector:readwise"
       ]
     }
   ]
