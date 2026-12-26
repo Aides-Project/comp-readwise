@@ -30,7 +30,7 @@ Reader 支持按位置、标签键和更新时间筛选，也可单独输入准�
 
 ## 使用条件 {#requirements}
 
-需要 Aides 0.8.3 或更高版本，两端均支持原生展示 4、service 和 sync v1、ecosystemServices v2。需要联网及有效的 [Readwise 订阅或试用资格](https://readwise.io/pricing)，服务商可能收费。本地版本尚未公开发布。
+需要 Aides 0.8.3 或更高版本，两端均支持原生展示 4、service 和 sync v1、ecosystemServices v2。需要联网及有效的 [Readwise 订阅或试用资格](https://readwise.io/pricing)，服务商可能收费。正式安装需通过签名目录。
 
 [Readwise API](https://readwise.io/api_deets) 的书目、划线列表每令牌每分钟限 20 次。[Reader API](https://readwise.io/reader_api) 列表每分钟限 20 次，保存、更新各限 50 次。限流时请按提示等待。权限或订阅失效时检查账户和套餐。离线或结果不完整时不能断定资料库为空。
 
@@ -45,7 +45,7 @@ Reader 支持按位置、标签键和更新时间筛选，也可单独输入准�
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更新版本，并按[英文开发说明](README.md#development)运行固定版本的工具。用合成数据检查双语页面及小组件的正常、空、错误和拒绝状态，在隔离宿主中验证安装、撤权、回退与移除。只有 component/ 进入归档。发布需另行授权。
+使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)运行检查。用合成数据检查双语页面及小组件的正常、空、错误和拒绝状态，在隔离宿主中验证安装、撤权、回退与移除。只有 component/ 进入归档。发布需另行授权。
 
 ## 贡献 {#contributing}
 
