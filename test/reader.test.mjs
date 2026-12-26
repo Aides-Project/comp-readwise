@@ -38,3 +38,20 @@ test('Reader separates manual mutations, approved metadata reads and background 
     if (op!==ops.readersave) assert.deepEqual(op.input.required.slice(0,2),['id','version'])
   }
 })
+
+test('Reader view uses row-bound writes and leaves text and sync out of the link approval', () => {
+  const view = JSON.parse(file('views/reader.json'))
+  const actions = Object.fromEntries(view.actions.map(a => [a.operation,a.input]))
+  assert.deepEqual(actions.readersave,{url:'$state.link'})
+  for(const name of ['readerretag','readermove']) {
+    assert.equal(actions[name].id,'$row.id')
+    assert.equal(actions[name].version,'$row.version')
+  }
+  assert.deepEqual(view.dataSources.map(s => s.operation),['documents','readerstatus'])
+  assert.ok(!JSON.stringify(view.dataSources).includes('$state.link'))
+  const table = view.layout.find(c => c.type==='table')
+  assert.equal(table.source,'documents')
+  assert.ok(table.fields.includes('id') && table.fields.includes('url'))
+  assert.deepEqual(table.children[1].children[0].options,['later','archive'])
+  assert.match(file('skills/reader/SKILL.md'), /Never retry automatically/)
+})
