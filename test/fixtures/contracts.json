@@ -1,0 +1,1018 @@
+[
+  {
+    "connector": "reader",
+    "operation": "documents",
+    "caller": "view",
+    "input": {
+      "location": "all"
+    },
+    "output": {
+      "items": [
+        {
+          "id": "01reader",
+          "title": "Example",
+          "category": "article",
+          "location": "later",
+          "tags": "reference",
+          "editable": true,
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "updatedAt": "2026-01-01T00:00:00Z",
+          "url": "https://read.readwise.io/new/read/01reader",
+          "source": "Readwise Reader"
+        }
+      ],
+      "nextPageCursor": "02reader",
+      "skipped": 1,
+      "asOf": "2026-01-01T00:00:00Z",
+      "source": "Readwise Reader"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "reader",
+    "operation": "documents",
+    "caller": "view",
+    "input": {
+      "location": "all",
+      "html": "unapproved"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "reader",
+    "operation": "documents",
+    "caller": "widget",
+    "input": {
+      "location": "all"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "reader",
+    "operation": "documents",
+    "caller": "agent",
+    "input": {
+      "location": "all"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "reader",
+    "operation": "readersave",
+    "caller": "view",
+    "input": {
+      "url": "https://example.org/nature"
+    },
+    "output": {
+      "id": "01reader",
+      "title": "Example",
+      "category": "article",
+      "location": "later",
+      "tags": "reference",
+      "editable": true,
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "updatedAt": "2026-01-01T00:00:00Z",
+      "url": "https://read.readwise.io/new/read/01reader",
+      "source": "Readwise Reader",
+      "existing": true
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "reader",
+    "operation": "readersave",
+    "caller": "view",
+    "input": {
+      "url": "https://example.org/nature",
+      "html": "unapproved"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "reader",
+    "operation": "readersave",
+    "caller": "widget",
+    "input": {
+      "url": "https://example.org/nature"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "reader",
+    "operation": "readersave",
+    "caller": "agent",
+    "input": {
+      "url": "https://example.org/nature"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "reader",
+    "operation": "readermove",
+    "caller": "view",
+    "input": {
+      "id": "01reader",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "location": "later"
+    },
+    "output": {
+      "id": "01reader",
+      "title": "Example",
+      "category": "article",
+      "location": "later",
+      "tags": "reference",
+      "editable": true,
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "updatedAt": "2026-01-01T00:00:00Z",
+      "url": "https://read.readwise.io/new/read/01reader",
+      "source": "Readwise Reader"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "reader",
+    "operation": "readermove",
+    "caller": "view",
+    "input": {
+      "id": "01reader",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "location": "later",
+      "html": "unapproved"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "reader",
+    "operation": "readermove",
+    "caller": "widget",
+    "input": {
+      "id": "01reader",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "location": "later"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "reader",
+    "operation": "readermove",
+    "caller": "agent",
+    "input": {
+      "id": "01reader",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "location": "later"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "reader",
+    "operation": "readerretag",
+    "caller": "view",
+    "input": {
+      "id": "01reader",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "tags": "reference"
+    },
+    "output": {
+      "id": "01reader",
+      "title": "Example",
+      "category": "article",
+      "location": "later",
+      "tags": "reference",
+      "editable": true,
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "updatedAt": "2026-01-01T00:00:00Z",
+      "url": "https://read.readwise.io/new/read/01reader",
+      "source": "Readwise Reader"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "reader",
+    "operation": "readerretag",
+    "caller": "view",
+    "input": {
+      "id": "01reader",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "tags": "reference",
+      "html": "unapproved"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "reader",
+    "operation": "readerretag",
+    "caller": "widget",
+    "input": {
+      "id": "01reader",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "tags": "reference"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "reader",
+    "operation": "readerretag",
+    "caller": "agent",
+    "input": {
+      "id": "01reader",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "tags": "reference"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "reader",
+    "operation": "readerrefresh",
+    "caller": "automation",
+    "input": {},
+    "output": {
+      "count": 1
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "reader",
+    "operation": "readerrefresh",
+    "caller": "automation",
+    "input": {
+      "html": "unapproved"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "reader",
+    "operation": "readerrefresh",
+    "caller": "widget",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "reader",
+    "operation": "readerrefresh",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "reader",
+    "operation": "readerstatus",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "count": 1,
+      "stale": true,
+      "asOf": "2026-01-01T00:00:00Z"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "reader",
+    "operation": "readerstatus",
+    "caller": "view",
+    "input": {
+      "html": "unapproved"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "reader",
+    "operation": "readerstatus",
+    "caller": "widget",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "reader",
+    "operation": "readerstatus",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "reader",
+    "operation": "readermove",
+    "caller": "view",
+    "input": {
+      "id": "01reader",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "location": "delete"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "reader",
+    "operation": "readerretag",
+    "caller": "view",
+    "input": {
+      "id": "01reader",
+      "tags": "x"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "readwise",
+    "operation": "books",
+    "caller": "view",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "source": "Readwise",
+      "resource": "library",
+      "asOf": "2026-01-03T10:20:30Z",
+      "status": "ok",
+      "items": [
+        {
+          "id": "7",
+          "title": "Stars",
+          "author": "Demo",
+          "source": "aides",
+          "version": "2026-01-03T10:20:30Z",
+          "tags": "sky",
+          "url": "https://readwise.io/bookreview/7"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "readwise",
+    "operation": "books",
+    "caller": "widget",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "readwise",
+    "operation": "books",
+    "caller": "agent",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "source": "Readwise",
+      "resource": "library",
+      "asOf": "2026-01-03T10:20:30Z",
+      "status": "ok",
+      "items": [
+        {
+          "id": "7",
+          "title": "Stars",
+          "author": "Demo",
+          "source": "aides",
+          "version": "2026-01-03T10:20:30Z",
+          "tags": "sky",
+          "url": "https://readwise.io/bookreview/7"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "readwise",
+    "operation": "books",
+    "caller": "automation",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "readwise",
+    "operation": "books",
+    "caller": "view",
+    "input": {
+      "endpoint": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "readwise",
+    "operation": "books",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "source": "Readwise",
+      "resource": "library",
+      "asOf": "2026-01-03T10:20:30Z",
+      "status": "ok",
+      "items": [
+        {
+          "id": "7",
+          "title": "Stars",
+          "author": "Demo",
+          "source": "aides",
+          "version": "2026-01-03T10:20:30Z",
+          "tags": "sky",
+          "url": "https://readwise.io/bookreview/7"
+        }
+      ],
+      "raw": "wrong"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "readwise",
+    "operation": "highlights",
+    "caller": "view",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "source": "Readwise",
+      "resource": "library",
+      "asOf": "2026-01-03T10:20:30Z",
+      "status": "ok",
+      "items": [
+        {
+          "id": "12",
+          "book": "7",
+          "text": "Some stars are blue.",
+          "note": "Study temperature.",
+          "editable": true,
+          "position": "page 9",
+          "date": "2026-01-03T10:20:30Z",
+          "tags": "sky",
+          "version": "2026-01-03T10:20:30Z",
+          "url": "https://readwise.io/open/12"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "readwise",
+    "operation": "highlights",
+    "caller": "widget",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "readwise",
+    "operation": "highlights",
+    "caller": "agent",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "source": "Readwise",
+      "resource": "library",
+      "asOf": "2026-01-03T10:20:30Z",
+      "status": "ok",
+      "items": [
+        {
+          "id": "12",
+          "book": "7",
+          "text": "Some stars are blue.",
+          "note": "Study temperature.",
+          "editable": true,
+          "position": "page 9",
+          "date": "2026-01-03T10:20:30Z",
+          "tags": "sky",
+          "version": "2026-01-03T10:20:30Z",
+          "url": "https://readwise.io/open/12"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "readwise",
+    "operation": "highlights",
+    "caller": "automation",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "readwise",
+    "operation": "highlights",
+    "caller": "view",
+    "input": {
+      "endpoint": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "readwise",
+    "operation": "highlights",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "source": "Readwise",
+      "resource": "library",
+      "asOf": "2026-01-03T10:20:30Z",
+      "status": "ok",
+      "items": [
+        {
+          "id": "12",
+          "book": "7",
+          "text": "Some stars are blue.",
+          "note": "Study temperature.",
+          "editable": true,
+          "position": "page 9",
+          "date": "2026-01-03T10:20:30Z",
+          "tags": "sky",
+          "version": "2026-01-03T10:20:30Z",
+          "url": "https://readwise.io/open/12"
+        }
+      ],
+      "raw": "wrong"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "readwise",
+    "operation": "createhighlight",
+    "caller": "view",
+    "input": {
+      "title": "Stars",
+      "text": "Some stars are blue."
+    },
+    "expect": "accept",
+    "output": {
+      "source": "Readwise",
+      "resource": "library",
+      "asOf": "2026-01-03T10:20:30Z",
+      "status": "verified",
+      "items": [
+        {
+          "id": "12",
+          "book": "7",
+          "text": "Some stars are blue.",
+          "note": "Study temperature.",
+          "editable": true,
+          "position": "page 9",
+          "date": "2026-01-03T10:20:30Z",
+          "tags": "sky",
+          "version": "2026-01-03T10:20:30Z",
+          "url": "https://readwise.io/open/12"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "readwise",
+    "operation": "createhighlight",
+    "caller": "widget",
+    "input": {
+      "title": "Stars",
+      "text": "Some stars are blue."
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "readwise",
+    "operation": "createhighlight",
+    "caller": "agent",
+    "input": {
+      "title": "Stars",
+      "text": "Some stars are blue."
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "readwise",
+    "operation": "createhighlight",
+    "caller": "automation",
+    "input": {
+      "title": "Stars",
+      "text": "Some stars are blue."
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "readwise",
+    "operation": "createhighlight",
+    "caller": "view",
+    "input": {
+      "title": "Stars",
+      "text": "Some stars are blue.",
+      "endpoint": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "readwise",
+    "operation": "createhighlight",
+    "caller": "view",
+    "input": {
+      "title": "Stars",
+      "text": "Some stars are blue."
+    },
+    "output": {
+      "source": "Readwise",
+      "resource": "library",
+      "asOf": "2026-01-03T10:20:30Z",
+      "status": "verified",
+      "items": [
+        {
+          "id": "12",
+          "book": "7",
+          "text": "Some stars are blue.",
+          "note": "Study temperature.",
+          "editable": true,
+          "position": "page 9",
+          "date": "2026-01-03T10:20:30Z",
+          "tags": "sky",
+          "version": "2026-01-03T10:20:30Z",
+          "url": "https://readwise.io/open/12"
+        }
+      ],
+      "raw": "wrong"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "readwise",
+    "operation": "editnote",
+    "caller": "view",
+    "input": {
+      "id": "12",
+      "book": "7",
+      "version": "2026-01-03T10:20:30Z",
+      "old": "Previous",
+      "text": "Some stars are blue.",
+      "note": "Study temperature."
+    },
+    "expect": "accept",
+    "output": {
+      "source": "Readwise",
+      "resource": "library",
+      "asOf": "2026-01-03T10:20:30Z",
+      "status": "verified",
+      "items": [
+        {
+          "id": "12",
+          "book": "7",
+          "text": "Some stars are blue.",
+          "note": "Study temperature.",
+          "editable": true,
+          "position": "page 9",
+          "date": "2026-01-03T10:20:30Z",
+          "tags": "sky",
+          "version": "2026-01-03T10:20:30Z",
+          "url": "https://readwise.io/open/12"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "readwise",
+    "operation": "editnote",
+    "caller": "widget",
+    "input": {
+      "id": "12",
+      "book": "7",
+      "version": "2026-01-03T10:20:30Z",
+      "old": "Previous",
+      "text": "Some stars are blue.",
+      "note": "Study temperature."
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "readwise",
+    "operation": "editnote",
+    "caller": "agent",
+    "input": {
+      "id": "12",
+      "book": "7",
+      "version": "2026-01-03T10:20:30Z",
+      "old": "Previous",
+      "text": "Some stars are blue.",
+      "note": "Study temperature."
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "readwise",
+    "operation": "editnote",
+    "caller": "automation",
+    "input": {
+      "id": "12",
+      "book": "7",
+      "version": "2026-01-03T10:20:30Z",
+      "old": "Previous",
+      "text": "Some stars are blue.",
+      "note": "Study temperature."
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "readwise",
+    "operation": "editnote",
+    "caller": "view",
+    "input": {
+      "id": "12",
+      "book": "7",
+      "version": "2026-01-03T10:20:30Z",
+      "old": "Previous",
+      "text": "Some stars are blue.",
+      "note": "Study temperature.",
+      "endpoint": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "readwise",
+    "operation": "editnote",
+    "caller": "view",
+    "input": {
+      "id": "12",
+      "book": "7",
+      "version": "2026-01-03T10:20:30Z",
+      "old": "Previous",
+      "text": "Some stars are blue.",
+      "note": "Study temperature."
+    },
+    "output": {
+      "source": "Readwise",
+      "resource": "library",
+      "asOf": "2026-01-03T10:20:30Z",
+      "status": "verified",
+      "items": [
+        {
+          "id": "12",
+          "book": "7",
+          "text": "Some stars are blue.",
+          "note": "Study temperature.",
+          "editable": true,
+          "position": "page 9",
+          "date": "2026-01-03T10:20:30Z",
+          "tags": "sky",
+          "version": "2026-01-03T10:20:30Z",
+          "url": "https://readwise.io/open/12"
+        }
+      ],
+      "raw": "wrong"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "readwise",
+    "operation": "review",
+    "caller": "view",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "readwise",
+    "operation": "review",
+    "caller": "widget",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "source": "Readwise",
+      "resource": "library",
+      "asOf": "2026-01-03T10:20:30Z",
+      "status": "ok",
+      "items": [
+        {
+          "id": "12",
+          "version": "2026-01-03T10:20:30Z",
+          "text": "Some stars are blue.",
+          "url": "https://readwise.io/open/12",
+          "title": "Stars"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "readwise",
+    "operation": "review",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "readwise",
+    "operation": "review",
+    "caller": "automation",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "readwise",
+    "operation": "review",
+    "caller": "widget",
+    "input": {
+      "endpoint": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "readwise",
+    "operation": "review",
+    "caller": "widget",
+    "input": {},
+    "output": {
+      "source": "Readwise",
+      "resource": "library",
+      "asOf": "2026-01-03T10:20:30Z",
+      "status": "ok",
+      "items": [
+        {
+          "id": "12",
+          "version": "2026-01-03T10:20:30Z",
+          "text": "Some stars are blue.",
+          "url": "https://readwise.io/open/12",
+          "title": "Stars"
+        }
+      ],
+      "raw": "wrong"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "readwise",
+    "operation": "refresh",
+    "caller": "view",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "readwise",
+    "operation": "refresh",
+    "caller": "widget",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "readwise",
+    "operation": "refresh",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "readwise",
+    "operation": "refresh",
+    "caller": "automation",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "count": 8
+    }
+  },
+  {
+    "connector": "readwise",
+    "operation": "refresh",
+    "caller": "automation",
+    "input": {
+      "endpoint": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "readwise",
+    "operation": "refresh",
+    "caller": "automation",
+    "input": {},
+    "output": {
+      "count": 8,
+      "raw": "wrong"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "readwise",
+    "operation": "syncstatus",
+    "caller": "view",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "count": 8,
+      "asOf": "2026-01-03T10:20:30Z",
+      "status": "ok"
+    }
+  },
+  {
+    "connector": "readwise",
+    "operation": "syncstatus",
+    "caller": "widget",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "readwise",
+    "operation": "syncstatus",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "readwise",
+    "operation": "syncstatus",
+    "caller": "automation",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "readwise",
+    "operation": "syncstatus",
+    "caller": "view",
+    "input": {
+      "endpoint": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "readwise",
+    "operation": "syncstatus",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "count": 8,
+      "asOf": "2026-01-03T10:20:30Z",
+      "status": "ok",
+      "raw": "wrong"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "readwiseagent",
+    "operation": "mcpsearch",
+    "caller": "view",
+    "input": {
+      "query": "stars"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "readwiseagent",
+    "operation": "mcpsearch",
+    "caller": "widget",
+    "input": {
+      "query": "stars"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "readwiseagent",
+    "operation": "mcpsearch",
+    "caller": "agent",
+    "input": {
+      "query": "stars"
+    },
+    "expect": "accept",
+    "output": {
+      "source": "Readwise",
+      "resource": "library",
+      "asOf": "2026-01-03T10:20:30Z",
+      "status": "ok",
+      "items": [
+        {
+          "id": "12",
+          "book": "7",
+          "text": "Some stars are blue.",
+          "note": "Study temperature.",
+          "editable": true,
+          "position": "page 9",
+          "date": "2026-01-03T10:20:30Z",
+          "tags": "sky",
+          "version": "2026-01-03T10:20:30Z",
+          "url": "https://readwise.io/open/12"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "readwiseagent",
+    "operation": "mcpsearch",
+    "caller": "automation",
+    "input": {
+      "query": "stars"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "readwiseagent",
+    "operation": "mcpsearch",
+    "caller": "agent",
+    "input": {
+      "query": "stars",
+      "endpoint": "https://invalid.example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "readwiseagent",
+    "operation": "mcpsearch",
+    "caller": "agent",
+    "input": {
+      "query": "stars"
+    },
+    "output": {
+      "source": "Readwise",
+      "resource": "library",
+      "asOf": "2026-01-03T10:20:30Z",
+      "status": "ok",
+      "items": [
+        {
+          "id": "12",
+          "book": "7",
+          "text": "Some stars are blue.",
+          "note": "Study temperature.",
+          "editable": true,
+          "position": "page 9",
+          "date": "2026-01-03T10:20:30Z",
+          "tags": "sky",
+          "version": "2026-01-03T10:20:30Z",
+          "url": "https://readwise.io/open/12"
+        }
+      ],
+      "raw": "wrong"
+    },
+    "expect": "deny"
+  }
+]
