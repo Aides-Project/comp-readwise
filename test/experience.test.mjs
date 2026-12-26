@@ -8,6 +8,16 @@ import preview from './fixtures/preview.json' with {type:'json'}
 
 const load = path => JSON.parse(readFileSync(new URL('../component/' + path, import.meta.url)))
 const page = load('views/highlights.json')
+test('each independent connection explains the fixed library ID in both languages', () => {
+  for (const locale of [en,zh]) {
+    for (const {id} of manifest.connectors) {
+      const hint = locale['connector.' + id + '.resourceHint']
+      assert.match(hint, /\blibrary[.。]/)
+      if (id === 'readwiseagent') assert.match(hint, /MCP/)
+    }
+  }
+})
+
 test('filters send no draft fields and note review uses a single observed row', () => {
   assert.deepEqual(page.dataSources[0].input, {
     book:'$state.book',tag:'$state.tag',page:'$state.page',before:'$state.before',after:'$state.after'

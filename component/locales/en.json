@@ -1,5 +1,6 @@
 {
   "connector.reader.name": "Reader library",
+  "connector.reader.resourceHint": "Choose the Reader account and turn on access to its documents. The resource ID is always library.",
   "view.reader.name": "Reader documents",
   "skill.reader.name": "Find Reader documents",
   "reader.binding": "Reader connection",
@@ -42,7 +43,9 @@
   "component.name": "Readwise",
   "component.description": "Review Readwise highlights, edit notes and organize saved Reader documents.",
   "connector.readwise.name": "Readwise highlights",
+  "connector.readwise.resourceHint": "Choose the Readwise account and turn on access to its highlights. The resource ID is always library.",
   "connector.readwiseagent.name": "Readwise MCP search",
+  "connector.readwiseagent.resourceHint": "For read-only search, choose the separate Readwise MCP connection and turn on library access. The resource ID is always library.",
   "skill.readwise.name": "Draft review questions",
   "skill.readwiseagent.name": "Search via Readwise MCP",
   "view.books.name": "Readwise books",
