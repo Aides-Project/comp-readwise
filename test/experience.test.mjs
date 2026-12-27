@@ -47,6 +47,30 @@ test('widget has no mutation, persistent excerpt or extra read dependency', () =
   assert.ok(widget.layout.flatMap(s=>s.children ?? [s]).some(s=>s.fields?.includes('status')))
 })
 
+test('Daily Review previews one synthetic highlight and its check time in three sizes', () => {
+  const {size,widgetPresentation} = load(manifest.widgets[0].entry)
+  assert.equal(size,'medium')
+  assert.equal(widgetPresentation.version,1)
+  assert.deepEqual(widgetPresentation.variants,{
+    small:{maxRows:1}, medium:{maxRows:3}, large:{maxRows:6}
+  })
+  const {rows} = widgetPresentation.sample
+  assert.equal(rows.length,2)
+  const [highlight,checked] = rows
+  const [fixture] = preview.review.items
+  for (const row of rows) {
+    for (const key of Object.values(row)) assert.match(key,/^@l10n:[a-zA-Z.]+$/)
+  }
+  const localize = (key,locale) => locale[key.slice('@l10n:'.length)]
+  assert.equal(localize(highlight.title,en),fixture.title)
+  assert.equal(localize(highlight.value,en),fixture.text)
+  assert.notEqual(localize(highlight.value,zh),fixture.text)
+  assert.equal(checked.title,'@l10n:asOf')
+  for (const locale of [en,zh]) {
+    assert.equal(localize(checked.value,locale),preview.review.asOf.slice(11,16))
+  }
+})
+
 test('both languages and synthetic previews cover every surface', () => {
   assert.deepEqual(Object.keys(en).sort(),Object.keys(zh).sort())
   for(const entry of [...manifest.views,...manifest.widgets]){

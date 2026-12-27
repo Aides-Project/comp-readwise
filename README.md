@@ -19,7 +19,7 @@ Turn passages from your personal Readwise library into review questions you can 
 1. In Aides Accounts, choose the intended personal account. Enter the [Readwise access token](https://readwise.io/access_token) only in the secure field. Never paste it in Chat. Connect **Readwise highlights** and **Reader library** separately as needed.
 2. In the intended Area, bind each connector to its own account and select the single resource `library`. It covers that account’s library. Start with `highlights.read` for Readwise or `documents.read` for Reader. These are Aides limits on a personal token. Enable the desired operations and link the corresponding views or Skills.
 3. Open **Readwise books** to find a book ID. Enter it in **Highlights and notes**, reload, and check the source link. To create or edit, add `highlights.write`. Reader changes require `documents.write`. Choose the intended row and confirm the account and proposed change in the approval.
-4. To use the widget, grant only `review` on its binding. Optional background inventory refresh needs separate storage and automation consent and its own rule. Both services keep independent sync progress. Check the last complete count and time on each page.
+4. In **Edit widgets**, preview **Daily Review** in small, medium (default) or large. The preview uses a fictional excerpt and time, even offline. To use the live widget, grant only `review` on its binding. Optional background inventory refresh needs separate storage and automation consent and its own rule. Both services keep independent sync progress. Check the last complete count and time on each page.
 
 ## Examples
 
@@ -31,7 +31,7 @@ In Reader, filter by location, tag key and time updated, or use an exact ID alon
 
 ## Requirements
 
-This development snapshot requires Aides 0.8.6 or later with native presentation 4, service and sync v1 and ecosystemServices v2 on both ends. Network access and an eligible [Readwise plan or trial](https://readwise.io/pricing) are required. The provider may charge for access. Production installation requires a signed catalog entry.
+This development snapshot requires Aides 0.8.6 or later with native presentation 4, service and sync v1 and ecosystemServices v2 on both ends. Both ends must support widgetPresentation v1. Network access and an eligible [Readwise plan or trial](https://readwise.io/pricing) are required. The provider may charge for access. Production installation requires a signed catalog entry.
 
 The [Readwise API](https://readwise.io/api_deets) limits book and highlight lists to 20 requests per minute per token. The [Reader API](https://readwise.io/reader_api) limits listing to 20 and saving and updating to 50 each per minute. On rate limits wait for the reported interval. Check Accounts and plan access on restriction or expiry. Offline and incomplete results cannot establish that a source is empty.
 
@@ -46,7 +46,7 @@ The [Readwise API](https://readwise.io/api_deets) limits book and highlight list
 
 ## Development
 
-Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. Use an isolated debug host with the matching service adapters and synthetic data. Only component/ enters the ZIP.
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). The pin covers the released format. For this development snapshot, use a matching CLI and SDK checkout with plural connectors and widgetPresentation v1 support. Use an isolated debug host with the matching service adapters and synthetic data. Only component/ enters the ZIP.
 
 ~~~sh
 for check in inspect validate locales test

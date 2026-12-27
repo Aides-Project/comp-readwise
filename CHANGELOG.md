@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Added
+
+- Preview Daily Review in three sizes with a sample excerpt and check time, without reading your library.
+
+### Upgrade
+
+- Requires Aides 0.8.6 or later on both ends. Existing permissions and bindings stay unchanged.
+
 ## 1.0.0
 
 ### Added

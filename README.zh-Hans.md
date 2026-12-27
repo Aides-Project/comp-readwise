@@ -18,7 +18,7 @@
 1. 在 Aides 账户页选择个人账户，仅在安全字段输入 [Readwise 个人令牌](https://readwise.io/access_token)。不要把令牌粘贴到对话中。按需分别连接“Readwise 划线”和“Reader 资料库”。
 2. 在目标领域绑定对应连接，唯一资源为 `library`，覆盖整个个人资料库。先授予 Readwise 的 `highlights.read` 或 Reader 的 `documents.read`。这些是 Aides 对个人令牌的本地限制。启用所需操作，关联对应页面和技能。
 3. 在“Readwise 书目”复制编号，到“划线与笔记”填入并重新加载，核对原文链接。新增划线、替换笔记需要额外授予 `highlights.write`，修改 Reader 需要 `documents.write`。审批前确认账户、对象和变更内容。
-4. 小组件只需 `review`。后台清单同步需单独授权存储和自动化，并配置规则。两项服务的同步进度相互独立。各页面可查看上次完整同步的数量和时间。
+4. 在“编辑小组件”中按小、中（默认）、大三档预览“每日复习”。预览使用虚构的摘录和检查时间，离线也可查看。展示真实摘录只需 `review`。后台清单同步需单独授权存储和自动化，并配置规则。两项服务的同步进度相互独立。各页面可查看上次完整同步的数量和时间。
 
 ## 示例 {#examples}
 
@@ -30,7 +30,7 @@ Reader 支持按位置、标签键和更新时间筛选，也可单独输入准�
 
 ## 使用条件 {#requirements}
 
-当前开发版需要 Aides 0.8.6 或更高版本，两端均支持原生展示 4、service 和 sync v1、ecosystemServices v2。需要联网及有效的 [Readwise 订阅或试用资格](https://readwise.io/pricing)，服务商可能收费。正式安装需通过签名目录。
+当前开发版需要 Aides 0.8.6 或更高版本，两端均支持原生展示 4、service 和 sync v1、ecosystemServices v2 和 widgetPresentation v1。需要联网及有效的 [Readwise 订阅或试用资格](https://readwise.io/pricing)，服务商可能收费。正式安装需通过签名目录。
 
 [Readwise API](https://readwise.io/api_deets) 的书目、划线列表每令牌每分钟限 20 次。[Reader API](https://readwise.io/reader_api) 列表每分钟限 20 次，保存、更新各限 50 次。限流时请按提示等待。权限或订阅失效时检查账户和套餐。离线或结果不完整时不能断定资料库为空。
 
@@ -45,7 +45,7 @@ Reader 支持按位置、标签键和更新时间筛选，也可单独输入准�
 
 ## 开发 {#development}
 
-使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)运行检查。用合成数据检查双语页面及小组件的正常、空、错误和拒绝状态，在隔离宿主中验证安装、撤权、回退与移除。只有 component/ 进入归档。发布需另行授权。
+使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)中 cli/index.mts 的绝对路径，该固定版本适用于已发布格式。开发版须使用同一修订的 CLI 和 SDK，且支持 connectors 目录与 widgetPresentation v1。按[英文开发步骤](README.md#development)运行检查。用合成数据检查双语页面及小组件的正常、空、错误和拒绝状态，在隔离宿主中验证安装、撤权、回退与移除。只有 component/ 进入归档。发布需另行授权。
 
 ## 贡献 {#contributing}
 
