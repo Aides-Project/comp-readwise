@@ -31,7 +31,7 @@ In Reader, filter by location, tag key and time updated, or use an exact ID alon
 
 ## Requirements
 
-Version 1.0.0 requires Aides 0.8.3 or later with native presentation 4, service and sync v1 and ecosystemServices v2 on both ends. Network access and an eligible [Readwise plan or trial](https://readwise.io/pricing) are required. The provider may charge for access. Production installation requires a signed catalog entry.
+This development snapshot requires Aides 0.8.6 or later with native presentation 4, service and sync v1 and ecosystemServices v2 on both ends. Network access and an eligible [Readwise plan or trial](https://readwise.io/pricing) are required. The provider may charge for access. Production installation requires a signed catalog entry.
 
 The [Readwise API](https://readwise.io/api_deets) limits book and highlight lists to 20 requests per minute per token. The [Reader API](https://readwise.io/reader_api) limits listing to 20 and saving and updating to 50 each per minute. On rate limits wait for the reported interval. Check Accounts and plan access on restriction or expiry. Offline and incomplete results cannot establish that a source is empty.
 

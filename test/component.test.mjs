@@ -2,8 +2,8 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import manifest from '../component/component.json' with {type:'json'}
-import inventory from '../component/connector/readwise.json' with {type:'json'}
-import search from '../component/connector/readwiseagent.json' with {type:'json'}
+import inventory from '../component/connectors/readwise.json' with {type:'json'}
+import search from '../component/connectors/readwiseagent.json' with {type:'json'}
 import contracts from './fixtures/contracts.json' with {type:'json'}
 
 const file = name => readFileSync(new URL('../component/' + name, import.meta.url), 'utf8')
@@ -11,7 +11,7 @@ const operations = Object.fromEntries(inventory.operations.map(op => [op.id, op]
 
 test('separate bindings and explicit host routes, with no generic transport', () => {
   assert.equal(manifest.id,'readwise')
-  assert.equal(manifest.minAidesVersion,'0.8.3')
+  assert.equal(manifest.minAidesVersion,'0.8.6')
   assert.deepEqual(manifest.connectors.map(c=>c.id),['readwise','reader','readwiseagent'])
   for (const connector of manifest.connectors) {
     const definition = JSON.parse(file(connector.entry))

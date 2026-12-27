@@ -3,7 +3,7 @@
   "id": "readwise",
   "name": "Readwise",
   "version": "1.0.0",
-  "minAidesVersion": "0.8.3",
+  "minAidesVersion": "0.8.6",
   "description": "Review Readwise highlights, edit notes and organize saved Reader documents.",
   "license": "MIT",
   "keywords": [
@@ -22,17 +22,17 @@
     {
       "id": "readwise",
       "name": "Readwise highlights",
-      "entry": "connector/readwise.json"
+      "entry": "connectors/readwise.json"
     },
     {
       "id": "reader",
       "name": "Reader library",
-      "entry": "connector/reader.json"
+      "entry": "connectors/reader.json"
     },
     {
       "id": "readwiseagent",
       "name": "Readwise MCP search",
-      "entry": "connector/readwiseagent.json"
+      "entry": "connectors/readwiseagent.json"
     }
   ],
   "skills": [

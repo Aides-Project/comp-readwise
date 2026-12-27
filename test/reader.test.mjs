@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 
 const file = name => readFileSync(new URL('../component/' + name, import.meta.url), 'utf8')
-const reader = JSON.parse(file('connector/reader.json'))
+const reader = JSON.parse(file('connectors/reader.json'))
 const ops = Object.fromEntries(reader.operations.map(op => [op.id,op]))
 
 test('Reader is independent of highlights, with no configurable endpoint or token', () => {

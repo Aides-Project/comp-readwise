@@ -30,7 +30,7 @@ Reader 支持按位置、标签键和更新时间筛选，也可单独输入准�
 
 ## 使用条件 {#requirements}
 
-需要 Aides 0.8.3 或更高版本，两端均支持原生展示 4、service 和 sync v1、ecosystemServices v2。需要联网及有效的 [Readwise 订阅或试用资格](https://readwise.io/pricing)，服务商可能收费。正式安装需通过签名目录。
+当前开发版需要 Aides 0.8.6 或更高版本，两端均支持原生展示 4、service 和 sync v1、ecosystemServices v2。需要联网及有效的 [Readwise 订阅或试用资格](https://readwise.io/pricing)，服务商可能收费。正式安装需通过签名目录。
 
 [Readwise API](https://readwise.io/api_deets) 的书目、划线列表每令牌每分钟限 20 次。[Reader API](https://readwise.io/reader_api) 列表每分钟限 20 次，保存、更新各限 50 次。限流时请按提示等待。权限或订阅失效时检查账户和套餐。离线或结果不完整时不能断定资料库为空。
 
